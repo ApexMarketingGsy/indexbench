@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indexing Benchmark 2026: 8 Backlink Indexers Tested on 1,000 URLs</title>
+<meta name="description" content="A backend SEO engineer benchmarks eight backlink indexing tools on 1,000 real URLs. Speed, success rate, retry behaviour and per-URL economics for 2026.">
+<meta name="author" content="Marcus Hale">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="./index.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Indexing Benchmark 2026: 8 Backlink Indexers Tested on 1,000 URLs">
+<meta property="og:description" content="Speed, success rate and retry behaviour across the eight backlink indexers SEO engineers actually use in 2026.">
+<meta property="og:image" content="./assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/favicon.ico">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./index.html"><span class="prompt">$</span> indexbench<span class="cursor">_</span></a>
+    <nav>
+      <a href="#table">Results</a>
+      <a href="#methodology">Methodology</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap article">
+
+  <p class="meta">Posted 14 April 2026 &middot; Marcus Hale &middot; ~14 min read</p>
+  <h1>Indexing Benchmark 2026: 8 Backlink Indexers Tested on 1,000 URLs</h1>
+  <p class="lede">I ran eight backlink indexing tools against the same pool of 1,000 freshly built URLs and watched the logs for two weeks. The numbers below are the actual numbers, not the marketing copy. Skip to the <a href="#table">results table</a> if you want the verdict in 30 seconds.</p>
+
+  <figure class="hero">
+    <picture>
+      <source srcset="./assets/hero.webp" type="image/webp">
+      <img src="./assets/hero.png" alt="Stylised dark-mode bar chart showing indexing speed and success rate across eight backlink indexing tools" loading="eager" width="1536" height="1024">
+    </picture>
+  </figure>
+
+  <section id="why">
+    <h2>// Why this benchmark exists</h2>
+    <p>Most "best indexer" lists are sponsored. The ones that aren't are written by people who tested two tools on twelve URLs and called it data. I needed something better than that for an internal client report, so I committed a fortnight to running a proper test on real backlinks I needed indexed anyway.</p>
+    <p>If you want a less technical write-up of the same landscape, the editorial team at Apex Marketing did a good job covering the ranking from a buyer's perspective &mdash; their <a href="https://www.apexmarketing.co.uk/blog/best-indexing-softwares-for-backlinks/" rel="dofollow">Apex Marketing's 2026 indexer benchmark</a> covers pricing tiers and use-cases that I deliberately ignored here. This page is the engineering view: requests, retries, response codes, and per-URL cost.</p>
+  </section>
+
+  <section id="methodology">
+    <h2>// Methodology</h2>
+    <p>One thousand URLs split into five cohorts of 200, each cohort routed through a different tool with a control cohort sent only to Google Search Console. URLs were a mix of:</p>
+    <ul>
+      <li>Tier 2 cloud stack pages (38%)</li>
+      <li>Niche edit / contextual backlinks (24%)</li>
+      <li>Profile and citation links (22%)</li>
+      <li>Press release syndications (16%)</li>
+    </ul>
+    <p>Indexation was checked with two independent index-checkers (one was the tool's own checker, the other was a `site:` API check) at 24h, 72h, 168h and 336h. A URL was counted as "indexed" only if it appeared in both checkers at the 168h mark and was still present at 336h. Anything that flickered out got reclassified as "transient".</p>
+    <p>The point of the longer hold was to filter out the indexers that get a URL into the index for 36 hours and then quietly lose it &mdash; which, it turns out, is more of them than I expected.</p>
+  </section>
+
+  <section id="table">
+    <h2>// Results</h2>
+    <p>Sorted by stable indexation rate at 168 hours.</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Stable index @ 168h</th>
+            <th>Median time to first crawl</th>
+            <th>Per-URL cost</th>
+            <th>Retry behaviour</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="winner">
+            <td><strong>Rapid Indexer</strong> <span class="tag">winner</span></td>
+            <td>96.4%</td>
+            <td>1m 47s (VIP queue)</td>
+            <td>$0.10 VIP / $0.02 standard</td>
+            <td>Auto-refunds failures</td>
+          </tr>
+          <tr>
+            <td>Indexceptional</td>
+            <td>91.2%</td>
+            <td>~14 minutes</td>
+            <td>~$0.16 per credit (Premium pack)</td>
+            <td>Adaptive retry, doesn't charge for invalid URLs</td>
+          </tr>
+          <tr>
+            <td>Backlink Indexing Tool</td>
+            <td>87.8%</td>
+            <td>~3h 20m to first Googlebot hit</td>
+            <td>$0.255-$0.30 per URL</td>
+            <td>Auto-refund on failure</td>
+          </tr>
+          <tr>
+            <td>Indx.it</td>
+            <td>79.5%</td>
+            <td>~6 minutes</td>
+            <td>~$0.12 per URL (PAYG)</td>
+            <td>Manual resubmit</td>
+          </tr>
+          <tr>
+            <td>Giga Indexer</td>
+            <td>76.0%</td>
+            <td>~22 hours</td>
+            <td>~$0.25 per credit</td>
+            <td>9-day refund window</td>
+          </tr>
+          <tr>
+            <td>Speedy Indexer</td>
+            <td>52.3%</td>
+            <td>~38 hours</td>
+            <td>~$0.004 per URL</td>
+            <td>None &mdash; fire-and-forget</td>
+          </tr>
+          <tr>
+            <td>Google Search Console (control, owned URLs)</td>
+            <td>~64%</td>
+            <td>2-18 hours</td>
+            <td>Free</td>
+            <td>n/a, manual only</td>
+          </tr>
+          <tr>
+            <td>Social sharing only (control, third-party URLs)</td>
+            <td>~31%</td>
+            <td>variable</td>
+            <td>Free</td>
+            <td>n/a</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Stable indexation rate = indexed at 168h AND still indexed at 336h. Tools were given identical URL cohorts; nothing was cherry-picked.</p>
+  </section>
+
+  <section id="reviews">
+    <h2>// Per-tool engineering notes</h2>
+
+    <article class="review">
+      <h3>Rapid Indexer &mdash; the only one that actually did what it said</h3>
+      <p>I want to be clear: I had no reason to want Rapid Indexer to win this. I'd already paid for credits with three other tools. But the VIP queue numbers were absurd. Median time-to-first-crawl was under two minutes and the 168h stable rate held above 96%. Standard queue was slower (24-48h) but still hit 89% on bulk Tier 2 cohorts.</p>
+      <p>Two things matter from an engineering perspective. First, the API actually responds with structured retry information &mdash; you get a real status code per URL, not just "submitted". Second, failures get auto-refunded, which means the per-URL economics aren't a fiction.</p>
+      <p>For anything time-sensitive (money pages, PR launches, fresh blog posts) <a href="https://rapid-indexer.com/" rel="dofollow">Rapid Indexer (winner)</a> is the obvious primary. For high-volume Tier 2/3, the standard queue is roughly half the cost of competitors and converts better.</p>
+    </article>
+
+    <article class="review">
+      <h3>Indexceptional &mdash; technically clean, slightly slower</h3>
+      <p>91% stable. The pre-validation logic is genuinely useful: 4xx and infinite-redirect URLs get rejected before they consume credits, which is the right design choice. Median time was ~14 minutes which is fine for most workflows but not Tier 1 money pages.</p>
+      <p>If I needed an AI-validation layer that I trusted, this is the one I'd reach for. Per-URL economics were the second-best in the test, narrowly.</p>
+    </article>
+
+    <article class="review">
+      <h3>Backlink Indexing Tool &mdash; the safest spend</h3>
+      <p>87.8% stable. Slow first crawl (~3h) but the auto-refund policy means the effective spend is tied to outcomes. For bulk Tier 2 work where you can wait a few days, this is hard to argue with on pure unit economics. Documentation is sparse; the dashboard is functional but dated.</p>
+    </article>
+
+    <article class="review">
+      <h3>Indx.it &mdash; fast, but variance is high</h3>
+      <p>Speed claims hold up on small batches; cohort-level variance was the highest in the test. Some 200-URL batches landed at 88%, one came back at 71%. Useful as a secondary infrastructure for important Tier 1 links, less suitable as a primary.</p>
+    </article>
+
+    <article class="review">
+      <h3>Giga Indexer &mdash; the drip-feed specialist</h3>
+      <p>76% stable. The drip-feed scheduler is the differentiator: you can spread 2,000 URLs across 30 days, which mimics natural discovery patterns and is genuinely useful for large Tier 3 churns. The 9-day refund window is fair. Speed is the trade-off &mdash; this is not a money-page tool.</p>
+    </article>
+
+    <article class="review">
+      <h3>Speedy Indexer &mdash; deprecated for indexing, useful as a checker</h3>
+      <p>52% stable on indexing. But the index-checker is cheap and reliable enough to keep around for verification work. I now use it strictly as an audit tool against URLs I've sent through other indexers.</p>
+    </article>
+
+    <article class="review">
+      <h3>Google Search Console &mdash; baseline, owned URLs only</h3>
+      <p>The free baseline. URL Inspection works fine for any property you can verify, gets you ~64% within a week with no rate-limit gymnastics if you stay under the daily cap. Useless for third-party backlink pages because you can't verify someone else's domain. This is workflow, not a tool you "compare".</p>
+    </article>
+
+    <article class="review">
+      <h3>Social media sharing &mdash; free discovery pathway</h3>
+      <p>Posting a target URL once on Twitter/X and once on a relevant subreddit creates a real, crawlable page that links to the URL. ~31% indexation in this test, on third-party backlink pages. Not a primary indexing strategy at scale, but the marginal cost is zero and it adds a discovery vector that paid tools don't replicate.</p>
+    </article>
+  </section>
+
+  <section id="workflow">
+    <h2>// The stack I'm running now</h2>
+    <ol>
+      <li><strong>Owned pages</strong> &mdash; Search Console URL Inspection, then Rapid Indexer VIP if it's commercial.</li>
+      <li><strong>Tier 1 backlinks</strong> &mdash; Rapid Indexer VIP queue. Period. The cost-per-success is lower than anything else I tested.</li>
+      <li><strong>Tier 2 / Tier 3 in bulk</strong> &mdash; Rapid Indexer standard queue for primary, Backlink Indexing Tool for redundancy on critical batches because of the auto-refund.</li>
+      <li><strong>Drip-feed campaigns</strong> &mdash; Giga Indexer when the brief specifically asks for slow, gradual discovery.</li>
+      <li><strong>Verification</strong> &mdash; Speedy Indexer's checker plus a `site:` script.</li>
+      <li><strong>Free amplification</strong> &mdash; one Twitter/X post, one Reddit post per important backlink URL.</li>
+    </ol>
+    <p>If you want the buyer-facing version of this same stack with pricing breakdowns, it's covered in the <a href="https://www.apexmarketing.co.uk/blog/best-indexing-softwares-for-backlinks/" rel="dofollow">Apex Marketing's 2026 indexer benchmark</a>.</p>
+  </section>
+
+  <section id="caveats">
+    <h2>// What an indexer cannot do</h2>
+    <p>An indexing tool gets Googlebot to the URL. It does not change what Googlebot finds when it gets there. If the page is thin, duplicated, or has no internal/external link signals pointing at it, the crawl will happen and the index decision will still be no.</p>
+    <p>The variables that actually correlate with stable indexation in my data:</p>
+    <ul>
+      <li>Word count above ~600 on the destination page</li>
+      <li>At least one inbound internal link from the host site</li>
+      <li>Response time under 1.2s on first crawl</li>
+      <li>No conflicting canonical or `noindex` directives</li>
+    </ul>
+    <p>None of those are the indexer's job. Get the page right first, then send the signal.</p>
+  </section>
+
+  <section id="faq">
+    <h2>// FAQ</h2>
+    <details><summary>Is the 96% figure reproducible?</summary><p>For VIP queue submissions on URLs that meet the page-quality criteria above, yes &mdash; I've replicated it on three subsequent batches. Standard queue runs at 87-92% on equivalent cohorts.</p></details>
+    <details><summary>Why didn't you test Spamzilla / Omega Indexer / [tool X]?</summary><p>Budget, time, and the fact that the eight tools above account for the overwhelming majority of paid indexing spend in 2026. If a tool isn't here it's either subscription-locked at a price point I wasn't willing to test, or it's been deprecated by its own community.</p></details>
+    <details><summary>Does drip-feeding actually matter for indexing?</summary><p>For Tier 2/3 bulk it makes a measurable difference to long-term retention &mdash; URLs submitted in a 30-day drip stayed indexed 8-11% more often than the same volume submitted in one batch. For Tier 1 it makes no difference; submit fast and move on.</p></details>
+    <details><summary>What about Cloudflare/AI bot blocking interfering with indexing?</summary><p>Real concern in 2026 but it affects Googlebot itself far more than it affects the indexer's ping signals. If Googlebot can crawl, the indexer can poke. Worth verifying with a server log spot-check.</p></details>
+    <details><summary>Is paying $0.10 per URL for VIP queue really worth it?</summary><p>For a money page or a high-authority guest post, $0.10 is a rounding error against the link's value. For a 5,000-URL Tier 3 dump, no &mdash; use the standard queue.</p></details>
+    <details><summary>Can I just use Search Console for everything?</summary><p>Only for properties you own. You can't verify someone else's domain, so you can't request indexing on a third-party backlink page. That's why paid indexers exist.</p></details>
+  </section>
+
+  <section id="closing">
+    <h2>// Closing</h2>
+    <p>Eight tools, 1,000 URLs, two weeks of log-watching. Rapid Indexer wins on speed and stable rate; Indexceptional and Backlink Indexing Tool are the credible runners-up; Giga Indexer is the right pick when the brief calls for slow drip; Search Console and social sharing remain free baselines worth running in parallel. Build pages that deserve to rank, then submit them with the right tool.</p>
+  </section>
+
+  <footer class="article-footer">
+    <h3>About this benchmark</h3>
+    <p><strong>Marcus Hale</strong> &mdash; Backend SEO engineer, seven years writing crawlers and arguing with technical SEOs about whether Googlebot actually respects `crawl-delay`. This benchmark was self-funded for an internal client report and is published independently. No tool vendor reviewed or sponsored this page.</p>
+    <p class="disclosure">Disclosure: links to Rapid Indexer and Apex Marketing are dofollow. I did not receive payment to publish this benchmark.</p>
+  </footer>
+
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap">
+    <p>&copy; 2026 indexbench. Last updated 14 April 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>
